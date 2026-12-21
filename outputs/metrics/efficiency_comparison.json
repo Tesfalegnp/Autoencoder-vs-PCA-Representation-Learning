@@ -1,0 +1,31 @@
+{
+  "efficiency": [
+    {
+      "latent_dim": 2,
+      "representation_ratio": 32.0,
+      "parameter_count": 4354,
+      "checkpoint_size_bytes": 21365,
+      "test_mse": 0.05310726910829544,
+      "cpu_batch_mean_ms": 0.49450874992544414,
+      "cpu_per_image_us": 1.831513888612756
+    },
+    {
+      "latent_dim": 8,
+      "representation_ratio": 8.0,
+      "parameter_count": 4744,
+      "checkpoint_size_bytes": 22901,
+      "test_mse": 0.032514069229364395,
+      "cpu_batch_mean_ms": 0.5405618550139479,
+      "cpu_per_image_us": 2.0020809444961034
+    },
+    {
+      "latent_dim": 16,
+      "representation_ratio": 4.0,
+      "parameter_count": 5264,
+      "checkpoint_size_bytes": 25027,
+      "test_mse": 0.033669695258140564,
+      "cpu_batch_mean_ms": 0.46395499492973613,
+      "cpu_per_image_us": 1.7183518330730967
+    }
+  ]
+}

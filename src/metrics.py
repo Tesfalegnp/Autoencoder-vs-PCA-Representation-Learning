@@ -28,9 +28,10 @@ def compute_per_image_mse(
 
 
 def summarize_per_image_mse(per_image_mse: np.ndarray) -> dict[str, float]:
-    """Return summary statistics (mean, std, min, max) for per-image MSE."""
+    """Return summary statistics (mean, median, std, min, max) for per-image MSE."""
     return {
         "mean": float(np.mean(per_image_mse)),
+        "median": float(np.median(per_image_mse)),
         "std": float(np.std(per_image_mse)),
         "min": float(np.min(per_image_mse)),
         "max": float(np.max(per_image_mse)),

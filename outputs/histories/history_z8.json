@@ -100,6 +100,7 @@
   "best_val_mse": 0.03546308000330572,
   "final_train_mse": 0.03286474857511934,
   "final_val_mse": 0.03546308000330572,
+  "training_duration_sec": 2.729012337000313,
   "parameter_count": 4744,
   "per_tensor_parameters": {
     "encoder.0.weight": 2048,
@@ -111,6 +112,8 @@
     "decoder.2.weight": 2048,
     "decoder.2.bias": 64
   },
+  "best_checkpoint_path": "/home/hope/Projects/Autoencoder-assignment/outputs/models/autoencoder_8d_best.pt",
+  "last_checkpoint_path": "/home/hope/Projects/Autoencoder-assignment/outputs/models/autoencoder_8d_last.pt",
   "checkpoint_path": "/home/hope/Projects/Autoencoder-assignment/outputs/checkpoints/autoencoder_z8_best.pt",
   "config": {
     "latent_dim": 8,

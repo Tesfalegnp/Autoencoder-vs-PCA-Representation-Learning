@@ -8,6 +8,8 @@ DATA_PATH: Path = PROJECT_ROOT / "data" / "digits_autoencoder.csv"
 
 OUTPUTS_DIR: Path = PROJECT_ROOT / "outputs"
 CHECKPOINTS_DIR: Path = OUTPUTS_DIR / "checkpoints"
+MODELS_DIR: Path = OUTPUTS_DIR / "models"
+OUTPUT_DATA_DIR: Path = OUTPUTS_DIR / "data"
 METRICS_DIR: Path = OUTPUTS_DIR / "metrics"
 HISTORIES_DIR: Path = OUTPUTS_DIR / "histories"
 FIGURES_DIR: Path = OUTPUTS_DIR / "figures"
@@ -54,6 +56,8 @@ def ensure_output_dirs() -> None:
     for directory in (
         OUTPUTS_DIR,
         CHECKPOINTS_DIR,
+        MODELS_DIR,
+        OUTPUT_DATA_DIR,
         METRICS_DIR,
         HISTORIES_DIR,
         FIGURES_DIR,

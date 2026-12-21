@@ -1,0 +1,25 @@
+{
+  "comparison": [
+    {
+      "Latent dimension": 2,
+      "Autoencoder test MSE": 0.053107,
+      "PCA test MSE": 0.052502,
+      "PCA val MSE": 0.054872,
+      "PCA Explained Variance": "29.07%"
+    },
+    {
+      "Latent dimension": 8,
+      "Autoencoder test MSE": 0.032514,
+      "PCA test MSE": 0.023802,
+      "PCA val MSE": 0.02521,
+      "PCA Explained Variance": "67.55%"
+    },
+    {
+      "Latent dimension": 16,
+      "Autoencoder test MSE": 0.03367,
+      "PCA test MSE": 0.011161,
+      "PCA val MSE": 0.011627,
+      "PCA Explained Variance": "85.01%"
+    }
+  ]
+}
