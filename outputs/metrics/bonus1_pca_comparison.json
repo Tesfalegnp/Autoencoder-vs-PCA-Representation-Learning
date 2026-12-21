@@ -1,0 +1,28 @@
+{
+  "comparison": [
+    {
+      "latent_dim": 2,
+      "pca_val_mse": 0.05487203598022461,
+      "pca_test_mse": 0.05250244960188866,
+      "ae_test_mse": 0.05310726910829544,
+      "difference_pca_minus_ae": -0.0006048195064067841,
+      "pca_explained_variance_ratio": 0.2907445728778839
+    },
+    {
+      "latent_dim": 8,
+      "pca_val_mse": 0.025209840387105942,
+      "pca_test_mse": 0.02380247786641121,
+      "ae_test_mse": 0.032514069229364395,
+      "difference_pca_minus_ae": -0.008711591362953186,
+      "pca_explained_variance_ratio": 0.675536036491394
+    },
+    {
+      "latent_dim": 16,
+      "pca_val_mse": 0.011626854538917542,
+      "pca_test_mse": 0.011161279864609241,
+      "ae_test_mse": 0.033669695258140564,
+      "difference_pca_minus_ae": -0.022508415393531322,
+      "pca_explained_variance_ratio": 0.85010826587677
+    }
+  ]
+}
