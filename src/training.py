@@ -78,6 +78,7 @@ def train_autoencoder(
     config: ExperimentConfig,
     checkpoints_dir: Path = CHECKPOINTS_DIR,
     histories_dir: Path = HISTORIES_DIR,
+    verbose: bool = False,
 ) -> dict[str, Any]:
     """Train a DigitAutoencoder from scratch and save the lowest-val-loss checkpoint.
 
@@ -134,12 +135,20 @@ def train_autoencoder(
         val_losses.append(val_mse)
 
         # Strict '<' selects the earliest epoch on exact ties
-        if val_mse < best_val_loss:
+        is_best = val_mse < best_val_loss
+        if is_best:
             best_val_loss = val_mse
             best_epoch = epoch
             best_state_dict = {
                 k: v.detach().cpu().clone() for k, v in model.state_dict().items()
             }
+
+        if verbose:
+            marker = " [BEST]" if is_best else ""
+            print(
+                f"[z_dim={config.latent_dim:2d}] Epoch {epoch:02d}/{config.epochs:02d} | "
+                f"Train MSE: {train_mse:.6f} | Val MSE: {val_mse:.6f}{marker}"
+            )
 
     checkpoint_path = checkpoints_dir / f"autoencoder_z{config.latent_dim}_best.pt"
     checkpoint_payload = {
