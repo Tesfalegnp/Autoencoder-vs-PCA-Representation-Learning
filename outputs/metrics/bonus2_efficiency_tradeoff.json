@@ -1,0 +1,54 @@
+{
+  "environment": {
+    "python_version": "3.12.15",
+    "torch_version": "2.16.0+cpu",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "cpu_count": 4,
+    "device": "cpu",
+    "test_batch_size": 270
+  },
+  "tradeoff": [
+    {
+      "latent_dim": 2,
+      "representation_ratio": 32.0,
+      "parameter_count": 4354,
+      "checkpoint_size_bytes": 21301,
+      "test_mse": 0.05310726910829544,
+      "cpu_inference": {
+        "batch_mean_ms": 2.1223054999427404,
+        "batch_std_ms": 2.555116256572875,
+        "per_image_mean_us": 7.860390740528668,
+        "warmup_runs": 20,
+        "timed_runs": 200
+      }
+    },
+    {
+      "latent_dim": 8,
+      "representation_ratio": 8.0,
+      "parameter_count": 4744,
+      "checkpoint_size_bytes": 22837,
+      "test_mse": 0.032514069229364395,
+      "cpu_inference": {
+        "batch_mean_ms": 1.535997175014927,
+        "batch_std_ms": 2.0153630653210004,
+        "per_image_mean_us": 5.688878425981211,
+        "warmup_runs": 20,
+        "timed_runs": 200
+      }
+    },
+    {
+      "latent_dim": 16,
+      "representation_ratio": 4.0,
+      "parameter_count": 5264,
+      "checkpoint_size_bytes": 24963,
+      "test_mse": 0.033669695258140564,
+      "cpu_inference": {
+        "batch_mean_ms": 1.50835685988568,
+        "batch_std_ms": 2.0634577364977007,
+        "per_image_mean_us": 5.586506888465482,
+        "warmup_runs": 20,
+        "timed_runs": 200
+      }
+    }
+  ]
+}
