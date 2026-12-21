@@ -1,0 +1,19 @@
+{
+  "total_samples": 1797,
+  "num_columns": 66,
+  "num_pixel_features": 64,
+  "split_counts": {
+    "train": 1257,
+    "validation": 270,
+    "test": 270
+  },
+  "missing_values": 0,
+  "duplicate_sample_ids": 0,
+  "raw_pixel_min": 0,
+  "raw_pixel_max": 16,
+  "raw_pixel_mean": 4.884164579855314,
+  "raw_pixel_std": 6.016787548672237,
+  "normalized_pixel_min": 0.0,
+  "normalized_pixel_max": 1.0,
+  "zero_pixel_fraction": 0.4892877017250974
+}
