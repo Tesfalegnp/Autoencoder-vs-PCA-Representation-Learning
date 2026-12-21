@@ -1,0 +1,91 @@
+{
+  "test_count": 270,
+  "models": {
+    "2": {
+      "latent_dim": 2,
+      "parameter_count": 4354,
+      "best_epoch": 30,
+      "best_val_mse": 0.056460113492276934,
+      "test_mse": 0.05310726910829544,
+      "per_image_mse_stats": {
+        "mean": 0.05310726910829544,
+        "std": 0.01967526786029339,
+        "min": 0.006290499120950699,
+        "max": 0.12155770510435104
+      },
+      "checkpoint_path": "/home/hope/Projects/Autoencoder-assignment/outputs/checkpoints/autoencoder_z2_best.pt"
+    },
+    "8": {
+      "latent_dim": 8,
+      "parameter_count": 4744,
+      "best_epoch": 30,
+      "best_val_mse": 0.03546308000330572,
+      "test_mse": 0.032514069229364395,
+      "per_image_mse_stats": {
+        "mean": 0.0325140655040741,
+        "std": 0.013726423494517803,
+        "min": 0.0074740806594491005,
+        "max": 0.09178377687931061
+      },
+      "checkpoint_path": "/home/hope/Projects/Autoencoder-assignment/outputs/checkpoints/autoencoder_z8_best.pt"
+    },
+    "16": {
+      "latent_dim": 16,
+      "parameter_count": 5264,
+      "best_epoch": 30,
+      "best_val_mse": 0.03658431211003551,
+      "test_mse": 0.033669695258140564,
+      "per_image_mse_stats": {
+        "mean": 0.033669695258140564,
+        "std": 0.014340940862894058,
+        "min": 0.008444191887974739,
+        "max": 0.087952621281147
+      },
+      "checkpoint_path": "/home/hope/Projects/Autoencoder-assignment/outputs/checkpoints/autoencoder_z16_best.pt"
+    }
+  },
+  "fixed_reference_sample_ids": [
+    5,
+    13
+  ],
+  "fixed_reference_cases": [
+    {
+      "sample_id": 5,
+      "per_image_mse": {
+        "2": 0.07902871817350388,
+        "8": 0.04122461751103401,
+        "16": 0.04611578583717346
+      }
+    },
+    {
+      "sample_id": 13,
+      "per_image_mse": {
+        "2": 0.04866423457860947,
+        "8": 0.01961360312998295,
+        "16": 0.02507377229630947
+      }
+    }
+  ],
+  "worst_2d_sample_ids": [
+    1572,
+    732
+  ],
+  "failure_cases": [
+    {
+      "sample_id": 1572,
+      "per_image_mse": {
+        "2": 0.12155770510435104,
+        "8": 0.08048832416534424,
+        "16": 0.07374384999275208
+      }
+    },
+    {
+      "sample_id": 732,
+      "per_image_mse": {
+        "2": 0.1085786521434784,
+        "8": 0.04942856729030609,
+        "16": 0.0375111848115921
+      }
+    }
+  ]
+}
