@@ -12,12 +12,12 @@
       "latent_dim": 2,
       "representation_ratio": 32.0,
       "parameter_count": 4354,
-      "checkpoint_size_bytes": 21301,
+      "checkpoint_size_bytes": 21365,
       "test_mse": 0.05310726910829544,
       "cpu_inference": {
-        "batch_mean_ms": 2.1223054999427404,
-        "batch_std_ms": 2.555116256572875,
-        "per_image_mean_us": 7.860390740528668,
+        "batch_mean_ms": 0.89348865000062,
+        "batch_std_ms": 1.3679355027768152,
+        "per_image_mean_us": 3.3092172222245186,
         "warmup_runs": 20,
         "timed_runs": 200
       }
@@ -26,12 +26,12 @@
       "latent_dim": 8,
       "representation_ratio": 8.0,
       "parameter_count": 4744,
-      "checkpoint_size_bytes": 22837,
+      "checkpoint_size_bytes": 22901,
       "test_mse": 0.032514069229364395,
       "cpu_inference": {
-        "batch_mean_ms": 1.535997175014927,
-        "batch_std_ms": 2.0153630653210004,
-        "per_image_mean_us": 5.688878425981211,
+        "batch_mean_ms": 0.8376520499990647,
+        "batch_std_ms": 1.218941075191433,
+        "per_image_mean_us": 3.1024149999965362,
         "warmup_runs": 20,
         "timed_runs": 200
       }
@@ -40,12 +40,12 @@
       "latent_dim": 16,
       "representation_ratio": 4.0,
       "parameter_count": 5264,
-      "checkpoint_size_bytes": 24963,
+      "checkpoint_size_bytes": 25027,
       "test_mse": 0.033669695258140564,
       "cpu_inference": {
-        "batch_mean_ms": 1.50835685988568,
-        "batch_std_ms": 2.0634577364977007,
-        "per_image_mean_us": 5.586506888465482,
+        "batch_mean_ms": 1.0148690000013971,
+        "batch_std_ms": 1.4581985716717716,
+        "per_image_mean_us": 3.758774074079249,
         "warmup_runs": 20,
         "timed_runs": 200
       }

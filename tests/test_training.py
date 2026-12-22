@@ -46,11 +46,13 @@ def test_checkpoint_selection_and_reproducibility(tmp_path: Path) -> None:
 
     ckpt_dir_a = tmp_path / "run_a" / "checkpoints"
     hist_dir_a = tmp_path / "run_a" / "histories"
-    hist_a = train_autoencoder(bundle, cfg, checkpoints_dir=ckpt_dir_a, histories_dir=hist_dir_a)
+    mod_dir_a = tmp_path / "run_a" / "models"
+    hist_a = train_autoencoder(bundle, cfg, checkpoints_dir=ckpt_dir_a, histories_dir=hist_dir_a, models_dir=mod_dir_a)
 
     ckpt_dir_b = tmp_path / "run_b" / "checkpoints"
     hist_dir_b = tmp_path / "run_b" / "histories"
-    hist_b = train_autoencoder(bundle, cfg, checkpoints_dir=ckpt_dir_b, histories_dir=hist_dir_b)
+    mod_dir_b = tmp_path / "run_b" / "models"
+    hist_b = train_autoencoder(bundle, cfg, checkpoints_dir=ckpt_dir_b, histories_dir=hist_dir_b, models_dir=mod_dir_b)
 
     assert hist_a["train_mse"] == hist_b["train_mse"]
     assert hist_a["val_mse"] == hist_b["val_mse"]

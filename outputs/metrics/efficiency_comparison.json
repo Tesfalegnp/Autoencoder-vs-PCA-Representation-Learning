@@ -6,8 +6,8 @@
       "parameter_count": 4354,
       "checkpoint_size_bytes": 21365,
       "test_mse": 0.05310726910829544,
-      "cpu_batch_mean_ms": 0.49450874992544414,
-      "cpu_per_image_us": 1.831513888612756
+      "cpu_batch_mean_ms": 1.0829709750089478,
+      "cpu_per_image_us": 4.011003611144251
     },
     {
       "latent_dim": 8,
@@ -15,8 +15,8 @@
       "parameter_count": 4744,
       "checkpoint_size_bytes": 22901,
       "test_mse": 0.032514069229364395,
-      "cpu_batch_mean_ms": 0.5405618550139479,
-      "cpu_per_image_us": 2.0020809444961034
+      "cpu_batch_mean_ms": 0.5339115399999628,
+      "cpu_per_image_us": 1.9774501481480102
     },
     {
       "latent_dim": 16,
@@ -24,8 +24,8 @@
       "parameter_count": 5264,
       "checkpoint_size_bytes": 25027,
       "test_mse": 0.033669695258140564,
-      "cpu_batch_mean_ms": 0.46395499492973613,
-      "cpu_per_image_us": 1.7183518330730967
+      "cpu_batch_mean_ms": 0.8456231850050244,
+      "cpu_per_image_us": 3.1319377222408313
     }
   ]
 }

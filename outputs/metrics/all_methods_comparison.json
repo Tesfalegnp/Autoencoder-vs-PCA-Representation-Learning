@@ -1,0 +1,127 @@
+{
+  "comparison": [
+    {
+      "method": "Autoencoder",
+      "latent_dim": 2,
+      "test_mse": 0.05310726910829544,
+      "parameters": 4354,
+      "model_size_bytes": 21365,
+      "training_time_sec": 2.8731837309999264,
+      "inference_batch_ms": 0.838745879993894,
+      "extra": {
+        "best_epoch": 30,
+        "best_val_mse": 0.056460113492276934
+      }
+    },
+    {
+      "method": "PCA",
+      "latent_dim": 2,
+      "test_mse": 0.05250244960188866,
+      "parameters": null,
+      "model_size_bytes": 1570,
+      "training_time_sec": 0.0038369129999864526,
+      "inference_batch_ms": 0.7495058400206744,
+      "extra": {
+        "explained_variance_ratio": 0.2907445728778839
+      }
+    },
+    {
+      "method": "VAE",
+      "latent_dim": 2,
+      "test_mse": 0.05740632489323616,
+      "parameters": 4420,
+      "model_size_bytes": 22149,
+      "training_time_sec": 5.349452732999907,
+      "inference_batch_ms": 0.971754824998925,
+      "extra": {
+        "beta": 0.002,
+        "best_epoch": 30,
+        "best_val_recon_mse": 0.0605479944911268,
+        "best_val_kl": 2.724058735812152,
+        "stochastic_test_mse": 0.05941778048872948
+      }
+    },
+    {
+      "method": "Autoencoder",
+      "latent_dim": 8,
+      "test_mse": 0.032514069229364395,
+      "parameters": 4744,
+      "model_size_bytes": 22901,
+      "training_time_sec": 6.240183158000036,
+      "inference_batch_ms": 1.437197305006066,
+      "extra": {
+        "best_epoch": 30,
+        "best_val_mse": 0.03546308000330572
+      }
+    },
+    {
+      "method": "PCA",
+      "latent_dim": 8,
+      "test_mse": 0.02380247786641121,
+      "parameters": null,
+      "model_size_bytes": 3130,
+      "training_time_sec": 0.01379227000006722,
+      "inference_batch_ms": 0.7528090250036712,
+      "extra": {
+        "explained_variance_ratio": 0.675536036491394
+      }
+    },
+    {
+      "method": "VAE",
+      "latent_dim": 8,
+      "test_mse": 0.03575151786208153,
+      "parameters": 5008,
+      "model_size_bytes": 24453,
+      "training_time_sec": 6.140647957000056,
+      "inference_batch_ms": 2.299113959998067,
+      "extra": {
+        "beta": 0.002,
+        "best_epoch": 30,
+        "best_val_recon_mse": 0.03838959603949829,
+        "best_val_kl": 5.285820692556876,
+        "stochastic_test_mse": 0.04166055843234062
+      }
+    },
+    {
+      "method": "Autoencoder",
+      "latent_dim": 16,
+      "test_mse": 0.033669695258140564,
+      "parameters": 5264,
+      "model_size_bytes": 25027,
+      "training_time_sec": 4.771625909000022,
+      "inference_batch_ms": 0.5855583050072255,
+      "extra": {
+        "best_epoch": 30,
+        "best_val_mse": 0.03658431211003551
+      }
+    },
+    {
+      "method": "PCA",
+      "latent_dim": 16,
+      "test_mse": 0.011161279864609241,
+      "parameters": null,
+      "model_size_bytes": 5210,
+      "training_time_sec": 0.00421294299985675,
+      "inference_batch_ms": 0.7940525399953913,
+      "extra": {
+        "explained_variance_ratio": 0.85010826587677
+      }
+    },
+    {
+      "method": "VAE",
+      "latent_dim": 16,
+      "test_mse": 0.03716675937175751,
+      "parameters": 5792,
+      "model_size_bytes": 27669,
+      "training_time_sec": 6.805789787000094,
+      "inference_batch_ms": 0.9562606999941181,
+      "extra": {
+        "beta": 0.002,
+        "best_epoch": 30,
+        "best_val_recon_mse": 0.040166813162741836,
+        "best_val_kl": 4.986396796615035,
+        "stochastic_test_mse": 0.04380978271365166
+      }
+    }
+  ]
+}

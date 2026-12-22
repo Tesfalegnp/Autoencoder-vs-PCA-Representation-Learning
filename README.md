@@ -7,10 +7,11 @@
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-blue.svg)](https://www.python.org/)
 [![PyTorch CPU](https://img.shields.io/badge/PyTorch-2.16.0%2Bcpu-ee4c2c.svg)](https://pytorch.org/)
 [![scikit-learn](https://img.shields.io/badge/scikit--learn-1.10.0-f7931e.svg)](https://scikit-learn.org/)
-[![Tests](https://img.shields.io/badge/pytest-14%20passed-brightgreen.svg)](tests/)
+[![Tests](https://img.shields.io/badge/pytest-22%20passed-brightgreen.svg)](tests/)
+[![Streamlit](https://img.shields.io/badge/Streamlit-1.69.0-FF4B4B.svg)](app/streamlit_app.py)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-An end-to-end, reproducible PyTorch research project investigating **unsupervised representation learning** on unlabeled $8 \times 8$ handwritten digits. We compare three fully connected autoencoders (`2D`, `8D`, `16D` bottlenecks) under a strictly controlled protocol, evaluate held-out reconstructions and failure cases, and conduct two bonus research extensions: **Linear PCA vs. Nonlinear Autoencoder** and **Representation Efficiency & Latency Trade-off**.
+An end-to-end, reproducible PyTorch research project investigating **unsupervised representation learning** on unlabeled $8 \times 8$ handwritten digits. We compare **nonlinear deterministic Autoencoders**, **linear analytical PCA**, and **probabilistic Variational Autoencoders (VAE)** across `2D`, `8D`, and `16D` bottlenecks, complete with an interactive **Streamlit** demonstration app.
 
 ---
 
@@ -140,6 +141,32 @@ The primary presentation artifact is [notebooks/autoencoder_research_walkthrough
 
 ---
 
+### 9-Way Comparison: Autoencoder vs. PCA vs. VAE
+
+| Method | Latent Dim | Test MSE | Parameters | Model Size | Train/Fit Time |
+|---|---:|---:|---:|---:|---:|
+| Autoencoder | `2` | 0.053107 | 4,354 | 21,365 B | 4.08 s |
+| PCA | `2` | **0.052502** | N/A | 1,570 B | 0.07 s |
+| VAE ($\beta=0.002$) | `2` | 0.057406 | 4,420 | 22,149 B | 6.28 s |
+| Autoencoder | `8` | 0.032514 | 4,744 | 22,901 B | 5.88 s |
+| PCA | `8` | **0.023802** | N/A | 3,130 B | 0.01 s |
+| VAE ($\beta=0.002$) | `8` | 0.035752 | 5,008 | 24,453 B | 6.28 s |
+| Autoencoder | `16` | 0.033670 | 5,264 | 25,027 B | 5.30 s |
+| PCA | `16` | **0.011161** | N/A | 5,210 B | 0.02 s |
+| VAE ($\beta=0.002$) | `16` | 0.037167 | 5,792 | 27,669 B | 6.58 s |
+
+<p align="center">
+  <img src="outputs/figures/all_methods_mse_comparison.png" alt="9-Way Comparison" width="80%"/>
+</p>
+
+## Interactive Streamlit Demonstration
+
+Launch the interactive web application to upload PNG/JPG images (or pick held-out test samples), inspect `8×8` preprocessing, compare `Autoencoder`, `PCA`, and `VAE` reconstructions side-by-side, sample from the VAE prior $z \sim \mathcal{N}(0, I)$, and browse saved experiment dashboards:
+
+```bash
+.venv/bin/streamlit run app/streamlit_app.py
+```
+
 ## Ubuntu Linux Setup & Reproduction
 
 ```bash
@@ -152,17 +179,23 @@ pip install --upgrade pip
 pip install torch --index-url https://download.pytorch.org/whl/cpu
 pip install -r requirements.txt
 
-# 3. Run automated unit & integration tests (14 tests)
+# 3. Run automated unit & integration tests (22 tests)
 .venv/bin/pytest -v
 
-# 4. Run official experiments (2D, 8D, 16D) and generate official figures
+# 4. Run official Autoencoder experiments (2D, 8D, 16D)
 .venv/bin/python -m src.run_experiments
 
-# 5. Run Bonus 1 (PCA comparison) and Bonus 2 (Efficiency trade-off)
-.venv/bin/python -m src.bonus
+# 5. Train & evaluate Variational Autoencoders (VAE-2, VAE-8, VAE-16)
+.venv/bin/python -m src.vae
 
-# 6. Execute the full walkthrough notebook from a fresh kernel
+# 6. Run 9-way scientific comparison (AE vs PCA vs VAE)
+.venv/bin/python -m src.compare_all
+
+# 7. Execute the full walkthrough notebook from a fresh kernel
 .venv/bin/jupyter nbconvert --to notebook --execute --inplace notebooks/autoencoder_research_walkthrough.ipynb
+
+# 8. Launch the Streamlit demo
+.venv/bin/streamlit run app/streamlit_app.py
 ```
 
 ---
@@ -194,7 +227,10 @@ Autoencoder-assignment/
 
 ## Documentation & Defense Prep
 
-- **Technical Report:** [report/final_report.md](report/final_report.md)
+- **Final Research Report:** [report/final_research_report.md](report/final_research_report.md)
+- **Project Audit (Phases 1–3):** [docs/project_audit.md](docs/project_audit.md)
+- **Technical Verification Report:** [docs/technical_verification_report.md](docs/technical_verification_report.md)
+- **Original Assignment Report:** [report/final_report.md](report/final_report.md)
 - **Requirements Traceability:** [docs/requirements_traceability.md](docs/requirements_traceability.md)
 - **Core Completion Gate:** [docs/core_completion_checklist.md](docs/core_completion_checklist.md)
 - **Mathematical Foundations:** [docs/mathematical_explanation.md](docs/mathematical_explanation.md)

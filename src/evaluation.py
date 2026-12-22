@@ -12,6 +12,7 @@ from src.config import (
     CHECKPOINTS_DIR,
     DEVICE,
     METRICS_DIR,
+    MODELS_DIR,
     ensure_output_dirs,
 )
 from src.data import DatasetSplit, DigitsDatasetBundle
@@ -31,7 +32,9 @@ def load_best_checkpoint(
     device: str = DEVICE,
 ) -> tuple[DigitAutoencoder, dict[str, Any]]:
     """Load the saved best-validation-loss checkpoint for a given latent dimension."""
-    ckpt_path = checkpoints_dir / f"autoencoder_z{latent_dim}_best.pt"
+    canonical_path = MODELS_DIR / f"autoencoder_{latent_dim}d_best.pt"
+    compat_path = checkpoints_dir / f"autoencoder_z{latent_dim}_best.pt"
+    ckpt_path = compat_path if checkpoints_dir != CHECKPOINTS_DIR or not canonical_path.exists() else canonical_path
     if not ckpt_path.exists():
         raise FileNotFoundError(f"Checkpoint not found: {ckpt_path}")
 

@@ -1,0 +1,59 @@
+{
+  "2": {
+    "latent_dim": 2,
+    "beta": 0.002,
+    "parameter_count": 4420,
+    "best_epoch": 30,
+    "best_val_recon_mse": 0.0605479944911268,
+    "best_val_kl": 2.724058735812152,
+    "deterministic_test_mse": 0.05740632489323616,
+    "deterministic_per_image_stats": {
+      "mean": 0.05740632116794586,
+      "median": 0.055378079414367676,
+      "std": 0.02036510780453682,
+      "min": 0.018227536231279373,
+      "max": 0.12917134165763855
+    },
+    "stochastic_test_mse": 0.05941778048872948,
+    "training_duration_sec": 5.349452732999907,
+    "checkpoint_size_bytes": 22149
+  },
+  "8": {
+    "latent_dim": 8,
+    "beta": 0.002,
+    "parameter_count": 5008,
+    "best_epoch": 30,
+    "best_val_recon_mse": 0.03838959603949829,
+    "best_val_kl": 5.285820692556876,
+    "deterministic_test_mse": 0.03575151786208153,
+    "deterministic_per_image_stats": {
+      "mean": 0.035751521587371826,
+      "median": 0.03306728973984718,
+      "std": 0.013948946259915829,
+      "min": 0.011228199116885662,
+      "max": 0.09176802635192871
+    },
+    "stochastic_test_mse": 0.04166055843234062,
+    "training_duration_sec": 6.140647957000056,
+    "checkpoint_size_bytes": 24453
+  },
+  "16": {
+    "latent_dim": 16,
+    "beta": 0.002,
+    "parameter_count": 5792,
+    "best_epoch": 30,
+    "best_val_recon_mse": 0.040166813162741836,
+    "best_val_kl": 4.986396796615035,
+    "deterministic_test_mse": 0.03716675937175751,
+    "deterministic_per_image_stats": {
+      "mean": 0.03716675937175751,
+      "median": 0.03557327389717102,
+      "std": 0.013376639224588871,
+      "min": 0.010731457732617855,
+      "max": 0.08469930291175842
+    },
+    "stochastic_test_mse": 0.04380978271365166,
+    "training_duration_sec": 6.805789787000094,
+    "checkpoint_size_bytes": 27669
+  }
+}

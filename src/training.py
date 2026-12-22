@@ -81,7 +81,7 @@ def train_autoencoder(
     config: ExperimentConfig,
     checkpoints_dir: Path = CHECKPOINTS_DIR,
     histories_dir: Path = HISTORIES_DIR,
-    models_dir: Path = MODELS_DIR,
+    models_dir: Path | None = None,
     verbose: bool = False,
     use_progress_bar: bool = False,
 ) -> dict[str, Any]:
@@ -91,6 +91,8 @@ def train_autoencoder(
     minimum validation loss, the earliest epoch is preserved.
     """
     ensure_output_dirs()
+    if models_dir is None:
+        models_dir = MODELS_DIR if checkpoints_dir == CHECKPOINTS_DIR else checkpoints_dir.parent / "models"
     checkpoints_dir.mkdir(parents=True, exist_ok=True)
     histories_dir.mkdir(parents=True, exist_ok=True)
     models_dir.mkdir(parents=True, exist_ok=True)
