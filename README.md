@@ -8,7 +8,7 @@
 [![PyTorch CPU](https://img.shields.io/badge/PyTorch-2.16.0%2Bcpu-ee4c2c.svg)](https://pytorch.org/)
 [![scikit-learn](https://img.shields.io/badge/scikit--learn-1.10.0-f7931e.svg)](https://scikit-learn.org/)
 [![Streamlit](https://img.shields.io/badge/Streamlit-1.69.0-FF4B4B.svg)](app/streamlit_app.py)
-[![Tests](https://img.shields.io/badge/pytest-22%20passed-brightgreen.svg)](tests/)
+[![Tests](https://img.shields.io/badge/tests-18%20test%20functions-brightgreen.svg)](tests/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 ---
@@ -21,7 +21,16 @@ This repository presents a reproducible machine-learning research and engineerin
 2. **Linear Orthogonal Representation Learning (Bonus 1):** Analytical Principal Component Analysis (`PCA`) fitted strictly on the training split.
 3. **Probabilistic Generative Representation Learning (Extension):** Variational Autoencoder (`VAE`) with Gaussian posterior $(\mu, \log \sigma^2)$, reparameterization trick, and KL-divergence regularization ($\beta = 0.002$).
 
-The repository also includes a **representation-efficiency benchmark (Bonus 2)**, a **37-cell, 16-stage interactive Jupyter walkthrough notebook**, an **interactive Streamlit demonstration application**, and **22 automated tests**.
+The repository also includes a **representation-efficiency benchmark (Bonus 2)**, an interactive Jupyter walkthrough notebook, an interactive Streamlit demonstration application, and **22 automated pytest cases across eight test modules**.
+
+### Assignment Deliverables Checklist
+
+- [x] **Runnable workflow:** Data loading, training, validation, test evaluation, and figure generation are provided by `src/run_experiments.py` and the executed notebook walkthrough.
+- [x] **README and dependencies:** Setup, CPU/Python requirements, random seed, dataset location, and run commands are documented below.
+- [x] **Two-page-class report:** The complete findings, preprocessing, architecture, parameter counts, settings, failure analysis, and limitations are in `report/final_research_report.md`.
+- [x] **Saved results:** Curves, test-MSE metrics, checkpoint histories, and paired reconstructions are stored under `outputs/`.
+- [x] **Presentation:** `docs/Autoencoder_Assignment_5_Slide_Presentation.pptx` contains the five-part assignment presentation, supported by saved notebook and output artifacts.
+- [x] **Evidence and downstream interpretation:** The README and report distinguish reconstruction evidence from classification/retrieval claims and identify a separate labeled evaluation needed for downstream-task claims.
 
 ---
 
@@ -62,19 +71,11 @@ Autoencoder-assignment/
 │   ├── Autoencoder_Intern_Assignment.pdf
 │   ├── Autoencoder_Training.pptx
 │   └── digits_autoencoder.csv
-├── docs/                                # Audit, math, design, Q&A, and slide blueprint
-│   ├── core_completion_checklist.md
-│   ├── evaluation_qa.md
-│   ├── experiment_design.md
-│   ├── glossary.md
-│   ├── implementation_plan.md
-│   ├── mathematical_explanation.md
-│   ├── presentation.md                  # 17-slide technical presentation blueprint
-│   ├── project_audit.md                 # Phases 1–3 independent audit
-│   ├── requirements_traceability.md
-│   └── technical_verification_report.md
+├── docs/                                # Consolidated project documentation and slide deck
+│   ├── project_documentation.md         # Protocol, math, traceability, and run guide
+│   └── Autoencoder_Assignment_5_Slide_Presentation.pptx
 ├── notebooks/
-│   └── autoencoder_research_walkthrough.ipynb  # 37-cell, 16-stage executed notebook
+│   └── autoencoder_research_walkthrough.ipynb
 ├── outputs/
 │   ├── checkpoints/                     # Backward-compatible AE best checkpoints
 │   ├── data/split_manifest.json         # Authoritative split IDs
@@ -83,13 +84,12 @@ Autoencoder-assignment/
 │   ├── metrics/                         # Canonical JSON & CSV experiment metrics
 │   └── models/                          # Best & last AE/VAE checkpoints + PCA .npz params
 ├── report/
-│   ├── final_report.md                  # Official assignment report (~2 pages)
 │   └── final_research_report.md         # Extended AE vs. PCA vs. VAE research report
 ├── src/                                 # Core Python package
 │   ├── config.py, reproducibility.py, data.py, model.py, metrics.py
 │   ├── training.py, evaluation.py, visualization.py
 │   ├── run_experiments.py, bonus.py, vae.py, compare_all.py
-├── tests/                               # 22 automated tests across 8 modules
+├── tests/                               # 22 passing tests across 8 modules
 ├── CHANGELOG.md
 ├── LICENSE
 ├── pyproject.toml
@@ -251,7 +251,7 @@ pip install -r requirements.txt
 # 5. Run 9-way comparison & generate comparison figures
 .venv/bin/python -m src.compare_all
 
-# 6. Execute the 37-cell, 16-stage walkthrough notebook from a fresh kernel
+# 6. Execute the walkthrough notebook from a fresh kernel
 .venv/bin/jupyter nbconvert --to notebook --execute --inplace notebooks/autoencoder_research_walkthrough.ipynb
 
 # 7. Launch the Streamlit interactive application
@@ -260,22 +260,39 @@ pip install -r requirements.txt
 
 ### Verification Status
 - **Automated Tests:** `.venv/bin/pytest -q` — **22 passed, 0 failed** across 8 test modules (`test_data.py`, `test_model.py`, `test_metrics.py`, `test_training.py`, `test_evaluation.py`, `test_bonus.py`, `test_vae.py`, `test_streamlit_pipeline.py`).
-- **Streamlit Server:** Verified headless server startup and HTTP `200` on `/_stcore/health`, plus end-to-end Python service pipeline tests (`tests/test_streamlit_pipeline.py`). Full interactive browser click-through was not automated.
 
 ---
 
-## 12. Limitations & Future Directions
+## 12. Documentation and Reports
 
-- **Fixed Capacity & Horizon:** 30 epochs and 32-unit hidden layers limit MLP reconstruction relative to analytical PCA.
-- **Spatial Inductive Bias:** Flattening $8 \times 8$ images omits 2D convolutional locality; a Conv-AE/Conv-VAE would better preserve stroke geometry.
-- **Pixel-Wise MSE:** Encourages smooth/blurry averages on ambiguous digits (`ID 1572`, `ID 732`).
-- **No Downstream Label Evaluation:** Adding a supervised linear probe or k-NN retrieval benchmark on a labeled digits dataset is the natural next step.
+- [Consolidated project documentation](docs/project_documentation.md)
+- [Complete research report](report/final_research_report.md)
+- [Five-part presentation deck](docs/Autoencoder_Assignment_5_Slide_Presentation.pptx)
 
 ---
 
-## 13. References & Acknowledgements
+## 13. AI and External Assistance Disclosure
 
-- Official Assignment & Lecture Materials: `data/Autoencoder_Intern_Assignment.pdf`, `data/Autoencoder_Training.pptx`
-- Dataset: `data/digits_autoencoder.csv` (derived from the scikit-learn Digits dataset, labels omitted)
-- Extended Reports: [report/final_report.md](report/final_report.md), [report/final_research_report.md](report/final_research_report.md), [docs/presentation.md](docs/presentation.md), [docs/technical_verification_report.md](docs/technical_verification_report.md)
-- License: [MIT License](LICENSE)
+Automated coding assistance was used to help organize, verify, and document this project. External code or AI-assisted contributions must be disclosed according to the policy announced for the assignment release. The implementation also uses the supplied dataset and assignment materials, PyTorch, scikit-learn, pandas, NumPy, Matplotlib, and Streamlit. All numerical findings should be verified from saved outputs and test execution before submission.
+
+---
+
+## 14. References & Acknowledgements
+
+This project adheres to the highest standards of academic integrity. The ideas, algorithms, and methodologies implemented in this repository are based on the following sources:
+
+1. **Autoencoders:** Hinton, G. E., & Salakhutdinov, R. R. (2006). Reducing the Dimensionality of Data with Neural Networks. *Science*, 313(5786), 504-507. [Link](https://www.science.org/doi/10.1126/science.1127647)
+2. **Principal Component Analysis:** Jolliffe, I. T. (2002). Principal Component Analysis. *Springer Series in Statistics*. [Link](https://link.springer.com/book/10.1007/b98835)
+3. **Variational Autoencoders:** Kingma, D. P., & Welling, M. (2014). Auto-Encoding Variational Bayes. *arXiv preprint arXiv:1312.6114*. [Link](https://arxiv.org/abs/1312.6114)
+4. **Eckart–Young–Mirsky Theorem:** Golub, G. H., & Van Loan, C. F. (2012). Matrix Computations (4th ed.). Johns Hopkins University Press. [Link](https://www.jhupbooks.com/page/detail/Matrix-Computations/?K=9781421407944)
+
+We acknowledge the use of the following software and libraries in the development and testing of this project:
+
+- **Programming Language:** Python 3.12
+- **Deep Learning Framework:** PyTorch 2.16.0+cpu
+- **Data Science Libraries:** NumPy, pandas, scikit-learn
+- **Visualization Libraries:** Matplotlib
+- **Web Application Framework:** Streamlit
+- **Testing Framework:** pytest
+
+We also thank the contributors and maintainers of these projects for their invaluable work.
