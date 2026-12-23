@@ -28,7 +28,7 @@ PIXEL_MIN: int = 0
 PIXEL_MAX: int = 16
 PIXEL_SCALE: float = 16.0
 DEVICE: str = "cpu"
-VAE_BETA: float = 0.001
+VAE_BETA: float = 0.002
 
 EXPECTED_SPLITS: dict[str, int] = {
     "train": 1257,

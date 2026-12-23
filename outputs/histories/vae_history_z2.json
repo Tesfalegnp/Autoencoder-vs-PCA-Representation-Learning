@@ -233,7 +233,7 @@
   "final_train_kl": 2.863192767497558,
   "final_val_recon_mse": 0.0605479944911268,
   "final_val_kl": 2.724058735812152,
-  "training_duration_sec": 5.349452732999907,
+  "training_duration_sec": 9.517527367999719,
   "parameter_count": 4420,
   "best_checkpoint_path": "/home/hope/Projects/Autoencoder-assignment/outputs/models/vae_2d_best.pt",
   "last_checkpoint_path": "/home/hope/Projects/Autoencoder-assignment/outputs/models/vae_2d_last.pt",

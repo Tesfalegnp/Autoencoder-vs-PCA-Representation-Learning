@@ -15,7 +15,7 @@
       "max": 0.12917134165763855
     },
     "stochastic_test_mse": 0.05941778048872948,
-    "training_duration_sec": 5.349452732999907,
+    "training_duration_sec": 9.517527367999719,
     "checkpoint_size_bytes": 22149
   },
   "8": {
@@ -34,7 +34,7 @@
       "max": 0.09176802635192871
     },
     "stochastic_test_mse": 0.04166055843234062,
-    "training_duration_sec": 6.140647957000056,
+    "training_duration_sec": 9.961479546999726,
     "checkpoint_size_bytes": 24453
   },
   "16": {
@@ -53,7 +53,7 @@
       "max": 0.08469930291175842
     },
     "stochastic_test_mse": 0.04380978271365166,
-    "training_duration_sec": 6.805789787000094,
+    "training_duration_sec": 8.313486577999356,
     "checkpoint_size_bytes": 27669
   }
 }

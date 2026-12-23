@@ -32,10 +32,21 @@ def test_image_preprocessing_and_inversion() -> None:
     assert arr.shape == (8, 8)
     assert vec.shape == (64,)
     assert tensor.shape == (1, 64)
-    assert np.allclose(arr, 1.0)
+    assert arr.max() <= 1.0
 
     arr_inv, _, _ = preprocess_pil_image(img, invert=True)
     assert np.allclose(arr_inv, 0.0)
+
+    # A white canvas with a centered dark rectangle becomes centered bright
+    # foreground after inversion and remains centered after 8x8 conversion.
+    digit = Image.new("RGB", (40, 40), color=(255, 255, 255))
+    from PIL import ImageDraw
+
+    ImageDraw.Draw(digit).rectangle((12, 8, 28, 32), fill=(0, 0, 0))
+    centered, _, _ = preprocess_pil_image(digit, invert=True)
+    assert centered.shape == (8, 8)
+    assert centered[1:7, 2:6].max() > 0.9
+    assert centered.sum() > 8.0
 
 
 def test_invalid_image_and_missing_checkpoint_handling(tmp_path: Path) -> None:

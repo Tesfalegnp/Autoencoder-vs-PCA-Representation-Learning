@@ -100,7 +100,7 @@
   "best_val_mse": 0.056460113492276934,
   "final_train_mse": 0.053695568751155526,
   "final_val_mse": 0.056460113492276934,
-  "training_duration_sec": 2.8731837309999264,
+  "training_duration_sec": 5.755348158000743,
   "parameter_count": 4354,
   "per_tensor_parameters": {
     "encoder.0.weight": 2048,

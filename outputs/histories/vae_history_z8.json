@@ -233,7 +233,7 @@
   "final_train_kl": 5.453146758493015,
   "final_val_recon_mse": 0.03838959603949829,
   "final_val_kl": 5.285820692556876,
-  "training_duration_sec": 6.140647957000056,
+  "training_duration_sec": 9.961479546999726,
   "parameter_count": 5008,
   "best_checkpoint_path": "/home/hope/Projects/Autoencoder-assignment/outputs/models/vae_8d_best.pt",
   "last_checkpoint_path": "/home/hope/Projects/Autoencoder-assignment/outputs/models/vae_8d_last.pt",

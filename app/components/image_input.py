@@ -14,9 +14,10 @@ def render_image_input_panel(bundle: Any) -> dict[str, Any] | None:
     """Render input source controls (dataset sample or PNG/JPG upload)."""
     st.subheader("1. Input Image Selection")
     st.info(
-        "This model was trained on 8x8 grayscale digit-like images. Uploaded images are "
-        "resized to the model's input format, but meaningful reconstruction is not guaranteed "
-        "for images outside its training distribution."
+        "This model was trained on 8x8 grayscale digit-like images. Uploads are foreground-cropped, "
+        "aspect-preserved, centered, and scaled to 8x8 before inference. Reconstructions are intentionally "
+        "lossy; 2D/8D/16D bottlenecks cannot preserve every uploaded detail, and out-of-distribution images "
+        "may become blurred or resemble a different digit."
     )
 
     source_mode = st.radio(
@@ -67,9 +68,9 @@ def render_image_input_panel(bundle: Any) -> dict[str, Any] | None:
         help="Training digits use bright strokes (1.0) on a dark background (0.0).",
     )
     st.caption(
-        "Preprocessing pipeline: 1) Convert to grayscale -> 2) Resize to 8x8 -> "
-        "3) Scale [0, 255] to [0, 1] float32" + (" (inverted: 1 - x)" if invert else " (non-inverted)") +
-        " -> 4) Flatten row-major to [1, 64] tensor."
+        "Preprocessing pipeline: 1) Convert to grayscale -> 2) Invert if selected -> "
+        "3) Crop foreground and preserve aspect ratio -> 4) Center in 8x8 -> "
+        "5) Flatten row-major to [1, 64] tensor."
     )
 
     if uploaded is None:

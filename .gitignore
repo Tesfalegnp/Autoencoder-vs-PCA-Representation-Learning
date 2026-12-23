@@ -6,3 +6,5 @@ __pycache__/
 .ipynb_checkpoints/
 .DS_Store
 outputs/logs/*.tmp
+.vscode/
+autoencoder1.zip

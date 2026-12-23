@@ -25,15 +25,13 @@ from src.config import (
     METRICS_DIR,
     MODELS_DIR,
     RANDOM_SEED,
+    VAE_BETA as DEFAULT_VAE_BETA,
     ensure_output_dirs,
 )
 from src.data import DatasetSplit, DigitsDatasetBundle, build_dataloaders
 from src.metrics import compute_overall_mse, compute_per_image_mse, summarize_per_image_mse
 from src.model import count_parameters
 from src.reproducibility import set_seed
-
-# Principled beta weighting to balance per-pixel MSE (~0.03-0.06) against per-image KL (nats)
-DEFAULT_VAE_BETA: float = 0.002
 
 
 @dataclass(frozen=True)
